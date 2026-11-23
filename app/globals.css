@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: Geist;
+  src: url("/fonts/geist-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+:root {
+  --background: #f8fafc;
+  --foreground: #0f172a;
+  --surface: #ffffff;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --education-blue: #2563eb;
+  --deep-blue: #1e3a8a;
+  --soft-blue: #dbeafe;
+  --cyan: #38bdf8;
+  --analytics-cyan: #0891b2;
+  --positive: #059669;
+  --attention: #d97706;
+  --danger: #dc2626;
+  --sidebar: #142b57;
+  --radius-panel: 16px;
+  --shadow-panel: 0 1px 2px rgb(15 23 42 / 4%);
+  --transition-ui: 140ms ease-out;
+  --body-font: Geist, "Segoe UI", Arial, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --font-sans: var(--body-font);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--body-font);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+::selection {
+  background: var(--deep-blue);
+  color: var(--surface);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-ui: 0ms;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
